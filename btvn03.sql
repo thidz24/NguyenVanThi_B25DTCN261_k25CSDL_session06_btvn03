@@ -1,13 +1,11 @@
-create database driver_matching;
-use driver_matching;
-create table driver_matching(
-	driver_id int auto_increment primary key,
-	trust_core decimal(2,2) not null default 80 check(trust_core between 0 and 100),
-    distance_km decimal(4,2) check(distance_km >= 0),
-    driver_name varchar(100) not null,
-    status ENUM('AVAILABLE','BUSY','OFFLINE','LOCKED')
+create database fraud_detection;
+use fraud_detection;
+create table booking(
+	booking_id int primary key,
+    user_id int,
+    status varchar(20)
 );
-select driver_id, driver_core, distance_km, status, strust_core
-from driver_matching
-where status = 'AVAILABLE' and strust_core >= 80
-order by distance_km ASC, strust_core DESC;\
+select user_id, count(*) as total_booking, count(case when status ='Cancelled' then 1 end) as cancelled_booking
+from booking
+group by user_id
+having total_booking >= 10 and cancelled_booking > 5;  
